@@ -1,3 +1,4 @@
+/* STATIC DATA
 let city = [
   {
     name: 'London',
@@ -7,7 +8,7 @@ let city = [
     name: 'Hyderabad',
     temp: '29°C'
   }
-];
+];*/
 
 function updateDisplay() {
   let inputBox = document.querySelector('.input-box');
@@ -15,6 +16,23 @@ function updateDisplay() {
   inputValue = inputValue.trim().toLowerCase();
   //console.log(inputValue); used for testing enter button works or not
 
+  fetch(`https://api.openweathermap.org/data/2.5/weather?q=${inputValue}&units=metric&appid=c2207ba544beb56ddfdcf99e4326043f`)
+    .then(function(response) {
+      return response.json();
+    })
+    .then(function(data) {
+      document.querySelector('.weather-details').innerHTML=`
+        City Name:${data.name}
+        Temperature:${data.main.temp}
+        Description:${data.weather[0].description}
+      `;
+    })
+    .catch(function(error) {
+      document.querySelector('.weather-details').innerHTML='Error Occured';
+    })
+    ;
+
+  /* STATIC DATA
   for(let i = 0; i<city.length; i++) {
     let eachCity = city[i];
     if(inputValue === eachCity.name.toLowerCase()) {//city[i].name - already we defined it using eachCity variable so use that variable directly
@@ -24,6 +42,7 @@ function updateDisplay() {
       `;
     }
   }
+    */
 }
 function handleEnter(event) {
   if(event.key === 'Enter') {
