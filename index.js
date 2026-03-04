@@ -10,13 +10,28 @@ let city = [
   }
 ];*/
 
-function updateDisplay() {
+async function updateDisplay() { //await can only be used in async function
   let inputBox = document.querySelector('.input-box');
   let inputValue = inputBox.value;
   inputValue = inputValue.trim().toLowerCase();
   //console.log(inputValue); used for testing enter button works or not
 
-  fetch(`https://api.openweathermap.org/data/2.5/weather?q=${inputValue}&units=metric&appid=c2207ba544beb56ddfdcf99e4326043f`)
+  //USING ASYNC AND AWAIT- includes try catch finally blocks
+  try {
+    let response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${inputValue}&units=metric&appid=c2207ba544beb56ddfdcf99e4326043f`);
+    let data = await response.json();
+
+    document.querySelector('.weather-details').innerHTML=`
+      <div>City Name:${data.name}</div>
+      <div>Temperature:${data.main.temp}</div>
+      <div>Description:${data.weather[0].description}</div>
+    `;
+  } catch(error) {
+    document.querySelector('.weather-details').innerHTML = 'Error Occured';
+  }
+
+  /*USING fetch.then();
+  fetch(`https://api.openweathermap.org/data/2.5/weather?q=${inputValue}&units=metric&appid=`)
     .then(function(response) {
       return response.json();
     })
@@ -31,6 +46,7 @@ function updateDisplay() {
       document.querySelector('.weather-details').innerHTML='Error Occured';
     })
     ;
+    */
 
   /* STATIC DATA
   for(let i = 0; i<city.length; i++) {
