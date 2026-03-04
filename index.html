@@ -6,8 +6,10 @@
   </head>
   <body>
     <h1 class="heading">Weather Dashboard</h1>
-    <input type="text" class="input-box" placeholder="Enter your input here" onkeydown="handleEnter(event)">
-    <button class="enter-button" onclick="updateDisplay()">Enter</button>
+    <div class="search-container">
+      <input type="text" class="input-box" placeholder="Enter your input here" onkeydown="handleEnter(event)">
+      <button class="enter-button" onclick="updateDisplay()">Enter</button>
+    </div>
     <div class="weather-details"></div>
 
     <script src="index.js"></script>

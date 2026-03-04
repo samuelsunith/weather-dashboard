@@ -24,11 +24,16 @@ async function updateDisplay() { //await can only be used in async function
 
   //USING ASYNC AND AWAIT- includes try catch finally blocks
   try {
+    weatherBox.innerHTML = 'Loading....';
+
     let response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${inputValue}&units=metric&appid=c2207ba544beb56ddfdcf99e4326043f`);
     let data = await response.json();
     console.log(data);
+        
+    //weatherBox.innerHTML = 'Loading....'; placing here doesn't work the response is being generated.
 
-    if(data.cod !== 200) {
+
+    if(Number(data.cod) !== 200) {
       weatherBox.innerHTML='City Not Found';
       return;
     }
