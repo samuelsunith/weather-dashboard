@@ -26,7 +26,7 @@ async function updateDisplay() { //await can only be used in async function
   try {
     weatherBox.innerHTML = 'Loading....';
 
-    let response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${inputValue}&units=metric&appid=c2207ba544beb56ddfdcf99e4326043f`);
+    let response = await fetch(`http://localhost:3000/weather?city=${inputValue}`);
     let data = await response.json();
     console.log(data);
         
